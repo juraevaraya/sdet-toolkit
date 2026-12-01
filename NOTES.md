@@ -1,0 +1,1 @@
+Strings are immutable. Any string methods can't modify word — it returns a new string, and if you don't assign it to anything Python computes it and throws it away.
