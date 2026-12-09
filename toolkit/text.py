@@ -1,4 +1,3 @@
-
 def normalize(s: str) -> str:
     """Return `s` lowercased, stripped, with inner whitespace runs collapsed to one space.
 
@@ -63,7 +62,7 @@ def have_same_characters(a: str, b: str) -> bool:
         while j < len(b) and not b[j].isalnum():
             j += 1
 
-        if i == len(a) or j == len(b):      # nothing left to compare
+        if i == len(a) or j == len(b):  # nothing left to compare
             break
 
         if a[i].lower() != b[j].lower():
@@ -116,12 +115,13 @@ def mask_sensitive(text: str, keep: int = 4) -> str:
     return "*" * split_at + text[split_at:]
 
 
+def to_snake_case(text: str) -> str:
+    """Return `text` lowercased with words joined by underscores.
 
-
-
-        
-
-
-
-
-
+    Raises:
+        ValueError: if `text` is empty or only whitespace.
+    """
+    if not text.strip():
+        raise ValueError("value cannot be empty")
+    raw_text_list = text.lower().split()
+    return "_".join(raw_text_list)

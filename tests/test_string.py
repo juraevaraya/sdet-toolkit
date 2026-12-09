@@ -106,3 +106,37 @@ def test_char_frequency_counts_each_character(text, expected):
 ])
 def test_mask_sensitive_covers_secret(text, expected):
     assert mask_sensitive(text) == expected
+
+@pytest.mark.parametrize("text, keep, expected", [
+    ("4111111111111111", 4, "************1111"),
+    ("4111111111111111", 2, "**************11"),
+    ("secret", 0, "******"),             # keep nothing — the -0 trap
+    ("secret", 6, "******"),             # keep == len
+    ("secret", 8, "******"),             # keep > len
+])
+def test_mask_sensitive_respects_keep(text, keep, expected):
+    assert mask_sensitive(text, keep=keep) == expected
+
+
+def test_mask_sensitive_rejects_negative_keep():
+    with pytest.raises(ValueError, match="non-negative"):
+        mask_sensitive("secret", keep=-1)
+
+@pytest.mark.parametrize("text, expected", 
+[
+    ('apple banana grape', 'apple_banana_grape'),
+    ('User Login Page', 'user_login_page'),
+    ('Five star tennis', 'five_star_tennis'),
+    ('phone', 'phone'),
+    ('Sunday', 'sunday'),
+    ('  User   Login  ', 'user_login'),   # extra whitespace
+    ('ALLCAPS', 'allcaps'),
+])
+def test_snake_case_returns_snake_case_text(text, expected):
+    assert to_snake_case(text) == expected
+
+@pytest.mark.parametrize("bad", ['', '   ', '\t\n'])
+def test_to_snake_case_rejects_blank_input(bad):
+    with pytest.raises(ValueError, match='cannot be empty'):
+        to_snake_case(bad)
+
